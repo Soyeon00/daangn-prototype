@@ -16,6 +16,9 @@ export function getItemDisplayName(item: { title?: string; name?: string }): str
   return item.title || item.name || '';
 }
 
-export function getItemPrice(item: { price?: string; pay?: string }): string {
-  return item.price || item.pay || '가격문의';
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function getItemPrice(item: any): string {
+  if (item.price) return item.price;
+  if (item.pay) return item.pay;
+  return '가격문의';
 }
